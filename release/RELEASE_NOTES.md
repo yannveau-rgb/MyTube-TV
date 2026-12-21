@@ -1,10 +1,13 @@
-### MyTube TV (v2026.12.21-18h30)
-- **Icône Android TV** : suppression du cercle blanc autour de l'icône grâce à une icône adaptative plein cadre (`mipmap-anydpi-v26`) et nettoyage de la bannière TV
-- **Flux YouTube officiels & fraîcheur (`KioskRouter`)** :
-  - **Tubes du moment** & **Nouveautés musique** : branchés sur le flux officiel YouTube Musique (FR) + clips les plus vus du mois / de la semaine
-  - **Clips recommandés** : correction du bug qui lançait une recherche espagnole en dur même en français
-  - **Tendances** & **Découvertes** : contenus frais de la semaine (musique, vidéos populaires, podcasts, actualités)
-  - **Actualités (À la une / Monde / Tech)** : flux officiel YouTube Actualités + filtres Aujourd'hui / Cette semaine
-  - **En direct / Infos en direct / Musique en direct** : flux officiel YouTube Live + filtre *En direct uniquement*
-  - **Podcasts populaires**, **Bandes-annonces films/séries**, **Jeux vidéo**, **IA** : flux officiels et filtres de date récents (Cette semaine / Ce mois-ci)
-  - Cache mémoire 5 min, recherches manuelles inchangées, **0 tracker**
+### MyTube TV (v2026.12.21-19h00)
+- **Navigation ultra-fluide (D-pad Android TV)** :
+  - Suppression de la recomposition complète de l'écran à chaque mouvement de télécommande (remplacement du `SnapshotStateMap` de focus par un cache mémoire non-réactif)
+  - Anti-rebond (320 ms) sur la mise à jour de la bannière d'accueil lors du défilement rapide
+- **Démarrage vidéo rapide & fluide** :
+  - Cache serveur des flux vidéo (15 min) dans `MyTubeServer.video`
+  - Pré-résolution silencieuse en arrière-plan (après 550 ms sur une vignette) pour un lancement quasi instantané au clic sur OK
+  - Suppression du bandeau texte « Préparation de la vidéo… » au lancement
+- **Lecteur vidéo aligné façon YouTube TV** :
+  - `PlayerView` configuré en plein écran (`MATCH_PARENT`) avec fond noir propre (`shutter`) et sans décalage
+  - Lancement propre en plein écran (sans masque par-dessus la vidéo au démarrage)
+  - Masque de lecture compact ancré en **bas** de l'écran (~165 dp, dégradé léger, barre de lecture en bas juste au-dessus des boutons, disparition automatique en 3 s — retrait du bloc « À suivre » qui poussait la barre de lecture en haut de l'écran)
+- **Toujours inclus** : icône adaptative sans cercle blanc, flux YouTube officiels récents (Tubes du moment, Tendances, Actualités, Directs, Podcasts), **0 tracker**
