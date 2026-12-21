@@ -1,0 +1,36 @@
+name: Publish MyTube TV Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2026.12.21-18h30)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [ ! -f release/MyTube-TV.apk ] || [ ! -f release/MyTube-TV.json ]; then
+            echo "Missing release/MyTube-TV.apk or release/MyTube-TV.json"
+            exit 1
+          fi
+          gh release create "$TAG" release/MyTube-TV.apk release/MyTube-TV.json \
+            --title "MyTube TV $TAG" \
+            --notes-file release/RELEASE_NOTES.md \
+            --latest
