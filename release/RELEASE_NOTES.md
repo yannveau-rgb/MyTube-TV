@@ -1,13 +1,8 @@
-### MyTube TV (v2026.12.21-19h00)
-- **Navigation ultra-fluide (D-pad Android TV)** :
-  - Suppression de la recomposition complète de l'écran à chaque mouvement de télécommande (remplacement du `SnapshotStateMap` de focus par un cache mémoire non-réactif)
-  - Anti-rebond (320 ms) sur la mise à jour de la bannière d'accueil lors du défilement rapide
-- **Démarrage vidéo rapide & fluide** :
-  - Cache serveur des flux vidéo (15 min) dans `MyTubeServer.video`
-  - Pré-résolution silencieuse en arrière-plan (après 550 ms sur une vignette) pour un lancement quasi instantané au clic sur OK
-  - Suppression du bandeau texte « Préparation de la vidéo… » au lancement
-- **Lecteur vidéo aligné façon YouTube TV** :
-  - `PlayerView` configuré en plein écran (`MATCH_PARENT`) avec fond noir propre (`shutter`) et sans décalage
-  - Lancement propre en plein écran (sans masque par-dessus la vidéo au démarrage)
-  - Masque de lecture compact ancré en **bas** de l'écran (~165 dp, dégradé léger, barre de lecture en bas juste au-dessus des boutons, disparition automatique en 3 s — retrait du bloc « À suivre » qui poussait la barre de lecture en haut de l'écran)
-- **Toujours inclus** : icône adaptative sans cercle blanc, flux YouTube officiels récents (Tubes du moment, Tendances, Actualités, Directs, Podcasts), **0 tracker**
+### MyTube TV (v2026.12.22-08h15)
+- **Correction du son en arrière-plan à la sortie de l'application** :
+  - Mise en pause immédiate de la lecture (`ExoPlayer`) dès que vous quittez MyTube TV (`onPause`, `onStop`, `onUserLeaveHint` — bouton Home, changement d'application ou mise en veille de la télé)
+  - Activation de l'`AudioFocus` Android (`USAGE_MEDIA` / `CONTENT_TYPE_MOVIE`) et de l'arrêt automatique en cas de changement de sortie audio (`handleAudioBecomingNoisy`) pour couper le son dès qu'une autre application TV prend la main
+- **Toujours inclus** :
+  - Navigation fluide au D-pad Android TV et pré-résolution silencieuse des vidéos
+  - Lecteur vidéo plein écran compact façon YouTube TV (barre de lecture en bas, disparition automatique en 3 s)
+  - Icône adaptative sans cercle blanc, flux YouTube officiels récents (Tubes du moment, Tendances, Actualités, Directs, Podcasts) et **0 tracker**
